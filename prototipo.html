@@ -99,6 +99,12 @@
 			line-height: 1.35;
 		}
 
+		#menu {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 16px;
+		}
+
 		.menu-item {
 			display: flex;
 			min-height: 132px;
@@ -122,33 +128,11 @@
 			background: #302626;
 		}
 
-#visor-imagen {
-	background: #18231d;
-	border-radius: 12px;
-}
-
-#cerrar-visor {
-	position: absolute;
-	top: 8px;
-	right: 8px;
-	width: 30px;
-	height: 30px;
-	padding: 0;
-	border-radius: 50%;
-}
-
-#visor-imagen img {
-	max-width: 90vw;
-	max-height: 85vh;
-	display: block;
-}
-		
 		.producto-imagen {
-		width: clamp(90px, 15vw, 150px);
-		flex: 0 0 clamp(90px, 15vw, 150px);
-		height: auto;
-			aspect-ratio: 150 / 132;
-		object-fit: cover;
+			width: 150px;
+			height: 132px;
+			flex: 0 0 150px;
+			object-fit: cover;
 		}
 
 		.producto-info {
@@ -241,6 +225,34 @@
 			cursor: pointer;
 		}
 
+		#visor-imagen {
+			box-sizing: border-box;
+			max-width: 90vw;
+			max-height: 90vh;
+			padding: 42px 12px 12px;
+			border: 0;
+			border-radius: 10px;
+			background: #18231d;
+		}
+
+		#imagen-ampliada {
+			display: block;
+			max-width: calc(90vw - 24px);
+			max-height: calc(90vh - 54px);
+			width: auto;
+			height: auto;
+			object-fit: contain;
+		}
+
+		#cerrar-visor {
+			position: absolute;
+			top: 8px;
+			right: 8px;
+			font-size: 20px;
+		}
+
+		#visor-imagen::backdrop { background: rgba(0, 0, 0, .8); }
+
 	</style>
 
 	<style id="estilos-responsive">
@@ -260,14 +272,15 @@
 	</style>
 </head>
 <body>
+	<a class="skip-link" href="#menu">Ir al menú</a>
 	<main>
 		<header class="encabezado">
 			<div>
 				<h1>Pickup del Cetis128</h1>
-				<p class="sb">elige del menu lo que quieras pedir en linea</p>
+				<p class="sb">Elige tus antojitos y prepara tu pedido</p>
 				<div class="info-rapida" aria-label="Información del servicio">
 					<span>Pedido por SMS</span>
-					<span>Pago al llegar el mensaje de sms, si no, no se hará su pedido</span>
+					<span>Pago al confirmar</span>
 				</div>
 			</div>
 		</header>
@@ -275,10 +288,10 @@
 		<section class="panel tarjeta-transferencia" aria-labelledby="titulo-transferencia">
 			<h2 id="titulo-transferencia">Cuenta para transferencia</h2>
 			<div class="datos-transferencia">
-				<div class="dato-bancario"><span>Banco</span><strong>Banco cafeteria</strong></div>
-				<div class="dato-bancario"><span>Beneficiario</span><strong>comida cetis128</strong></div>
-				<div class="dato-bancario"><span>CLABE interbancaria</span><strong>012190820676712456790</strong></div>
-				<div class="dato-bancario"><span>Tarjeta</span><strong>4152 0909 1273 6789</strong></div>
+				<div class="dato-bancario"><span>Banco</span><strong>Banco Ejemplo CETIS</strong></div>
+				<div class="dato-bancario"><span>Beneficiario</span><strong>Comida Cetis128</strong></div>
+				<div class="dato-bancario"><span>CLABE interbancaria</span><strong>012180001234567890</strong></div>
+				<div class="dato-bancario"><span>Tarjeta</span><strong>4152 3135 0000 1234</strong></div>
 			</div>
 		</section>
 
